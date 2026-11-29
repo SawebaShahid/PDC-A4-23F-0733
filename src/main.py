@@ -65,6 +65,15 @@ def run_analysis() -> None:
     run_plots()
 
 def main() -> None:
+    if not SIZES or any(n < 1 for n in SIZES):
+        raise ValueError("SIZES must contain positive integers")
+
+    if not PROCESSES or any(p < 1 for p in PROCESSES):
+        raise ValueError("PROCESSES must contain positive integers")
+
+    if REPEATS < 1:
+        raise ValueError("REPEATS must be at least 1")
+
     RESULTS.mkdir(exist_ok=True)
     rows = []
 
