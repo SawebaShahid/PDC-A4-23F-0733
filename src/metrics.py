@@ -13,6 +13,12 @@ OUT = ROOT / "results" / "metrics.csv"
 
 
 def calculate_metrics(serial_time: float, parallel_time: float, p: int) -> dict:
+    if serial_time <= 0 or parallel_time <= 0:
+        raise ValueError("Execution times must be positive")
+
+    if p < 1:
+        raise ValueError("Process count must be at least 1")
+
     speedup = serial_time / parallel_time
     efficiency = speedup / p
     cost = p * parallel_time
