@@ -37,6 +37,11 @@ def calculate_metrics(serial_time: float, parallel_time: float, p: int) -> dict:
 
 
 def main() -> None:
+    if not RAW.exists():
+        raise FileNotFoundError(
+            f"Raw timings file not found: {RAW}. Run main.py first."
+        )
+
     samples = defaultdict(list)
 
     with RAW.open(newline="", encoding="utf-8") as handle:
