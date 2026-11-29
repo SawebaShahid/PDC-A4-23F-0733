@@ -11,6 +11,11 @@ FIGURES = ROOT / "figures"
 
 
 def load_rows():
+    if not METRICS.exists():
+        raise FileNotFoundError(
+            f"Metrics file not found: {METRICS}. Run metrics.py first."
+        )
+
     with METRICS.open(newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
 
