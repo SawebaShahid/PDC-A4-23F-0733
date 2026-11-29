@@ -26,16 +26,25 @@ def serial_sum(n: int) -> int:
 
 def parallel_sum(n: int, workers: int) -> int:
     """Split 1..n into balanced, non-overlapping ranges and sum in workers."""
+    if n < 0:
+        raise ValueError("n must be non-negative")
+
+    if workers < 1:
+        raise ValueError("workers must be at least 1")
+
     quotient, remainder = divmod(n, workers)
     tasks = []
     start = 1
+
     for worker in range(workers):
         length = quotient + (worker < remainder)
         stop = start + length
         tasks.append((start, stop))
         start = stop
+
     with mp.Pool(processes=workers) as pool:
         partials = pool.map(sum_range, tasks)
+
     return sum(partials)
 
 
