@@ -22,13 +22,22 @@ def load_rows():
 
 def grouped(rows, field):
     result = {}
+
     for row in rows:
-        n = int(row["n"])
-        result.setdefault(n, []).append(
-            (int(row["p"]), float(row[field]))
-        )
+        try:
+            n = int(row["n"])
+            p = int(row["p"])
+            value = float(row[field])
+        except (KeyError, ValueError, TypeError) as error:
+            raise ValueError(
+                f"Invalid data found while reading field: {field}"
+            ) from error
+
+        result.setdefault(n, []).append((p, value))
+
     for values in result.values():
         values.sort()
+
     return result
 
 
