@@ -19,8 +19,8 @@ def calculate_metrics(serial_time: float, parallel_time: float, p: int) -> dict:
     overhead = cost - serial_time
 
     if p == 1:
-        serial_fraction = 1.0
-    elif speedup <= 0 or speedup > p:
+        serial_fraction = None
+    elif speedup < 1 or speedup > p:
         serial_fraction = None
     else:
         serial_fraction = (
